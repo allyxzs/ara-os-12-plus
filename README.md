@@ -5,7 +5,7 @@
 ![React](https://img.shields.io/badge/React-19-61dafb)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6)
 ![testes](https://img.shields.io/badge/testes-37_passando-00f59b)
-![CI](https://img.shields.io/badge/CI-typecheck_%2B_lint_%2B_testes_%2B_build-00f0ff)
+![CI](https://github.com/allyxzs/ara-os-12-plus/actions/workflows/ci.yml/badge.svg)
 
 Sistema operacional de IA multi-agente (10 repositórios `allyxzs/*`) com **Chatbot Neural 100% movido por Hugging Face Transformers** (`@huggingface/transformers` v3 via **WebGPU / WebAssembly** em Web Worker dedicado + servidor opcional **PyTorch Transformers**), **ZERO respostas automáticas/hardcoded**, **Modo Claro/Escuro**, **Motor Global de Cores** e **Vórtice 3D WebGL opcional**.
 
