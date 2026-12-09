@@ -5,7 +5,8 @@ services:
     ports:
       - "3000:3000"
     env_file:
-      - .env.example
+      - path: .env
+        required: false
     environment:
       - OLLAMA_BASE_URL=http://host.docker.internal:11434
     restart: unless-stopped

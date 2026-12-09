@@ -12,7 +12,7 @@ export async function GET() {
   }));
 
   return NextResponse.json({
-    system: "ARA OS 12+ // AETHER v6.0",
+    system: "ARA OS 12+ // AETHER v6.5",
     timestamp: new Date().toISOString(),
     agents: telemetry,
   });

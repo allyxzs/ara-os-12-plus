@@ -43,18 +43,25 @@ export async function streamExternalProvider(
       "http://localhost:8000"
     ).replace(/\/$/, "");
 
-    const res = await fetch(`${base}/v1/chat/stream`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: config.model || "Qwen/Qwen2.5-1.5B-Instruct",
-        messages,
-        temperature,
-        top_p: params.topP ?? 0.9,
-        max_new_tokens: maxTokens,
-        repetition_penalty: params.repetitionPenalty ?? 1.12,
-      }),
-    });
+    let res: Response;
+    try {
+      res = await fetch(`${base}/v1/chat/stream`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: config.model || "Qwen/Qwen2.5-1.5B-Instruct",
+          messages,
+          temperature,
+          top_p: params.topP ?? 0.9,
+          max_new_tokens: maxTokens,
+          repetition_penalty: params.repetitionPenalty ?? 1.12,
+        }),
+      });
+    } catch {
+      throw new Error(
+        `Servidor PyTorch Transformers (${base}) indisponível. Inicie com: python3 backend-python/server.py`
+      );
+    }
 
     if (!res.ok || !res.body) {
       throw new Error(
@@ -68,21 +75,28 @@ export async function streamExternalProvider(
   if (config.provider === "ollama") {
     const base = (config.baseUrl || process.env.OLLAMA_BASE_URL || "http://localhost:11434").replace(/\/$/, "");
     const model = config.model || process.env.OLLAMA_MODEL || "qwen2.5:7b";
-    const res = await fetch(`${base}/api/chat`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model,
-        messages,
-        stream: true,
-        options: {
-          temperature,
-          top_p: params.topP ?? 0.9,
-          num_predict: maxTokens,
-          repeat_penalty: params.repetitionPenalty ?? 1.12,
-        },
-      }),
-    });
+    let res: Response;
+    try {
+      res = await fetch(`${base}/api/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model,
+          messages,
+          stream: true,
+          options: {
+            temperature,
+            top_p: params.topP ?? 0.9,
+            num_predict: maxTokens,
+            repeat_penalty: params.repetitionPenalty ?? 1.12,
+          },
+        }),
+      });
+    } catch {
+      throw new Error(
+        `Ollama (${base}) indisponível. Verifique se o serviço está ativo e o modelo "${model}" baixado.`
+      );
+    }
 
     if (!res.ok || !res.body) {
       throw new Error(`Ollama (${base}) retornou erro HTTP ${res.status}. Verifique se o serviço está ativo e o modelo "${model}" baixado.`);

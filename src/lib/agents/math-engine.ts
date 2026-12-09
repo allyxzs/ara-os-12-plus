@@ -177,6 +177,24 @@ export function solveMathPrompt(prompt: string): MathSolution {
   if (mathTrigger) {
     const candidateMatch = prompt.match(/([\d(][\d\s+\-*/^.,()a-zA-Z]*[\d)])/);
     const candidate = candidateMatch ? candidateMatch[1].trim() : prompt.trim();
+    // Anti-injeção: a extração acima pode isolar um número solto dentro de
+    // texto hostil (ex.: "calcule process.exit(1)" extraía "(1)" e a Veritas
+    // "verificava" o resultado 1). Se sobrar fora da expressão algo com cara
+    // de código — ponto entre identificadores, aspas, chaves, `;`, `_`, `$`
+    // ou palavras como process/require/constructor — não é matemática.
+    const leftover = prompt
+      .replace(/calcule|quanto é|resolva/gi, "")
+      .replace(candidate, "")
+      .replace(/\b(sin|sen|cos|tan|tg|sqrt|abs|ln|log10|log|exp|pi)\b/gi, "")
+      .replace(/[\d\s+\-*/^(),x]/gi, "");
+    const looksLikeCode =
+      /[.'";{}\[\]_$`=:<>\\]/.test(leftover) ||
+      /\b(process|require|constructor|globalThis|eval|Function|exit|prototype|__proto__)\b/i.test(
+        leftover
+      );
+    if (looksLikeCode) {
+      return { detected: false, type: "none", input: prompt, steps: [], result: "" };
+    }
     const val = safeEvalMath(candidate);
     if (val !== null) {
       return {

@@ -57,7 +57,7 @@ export const TopTelemetryBar: React.FC = () => {
           <span className="font-bold tracking-[0.18em] text-[11px]" style={{ color: "var(--ara-text)" }}>
             ARA OS 12+
           </span>
-          <span style={{ color: "var(--ara-text-muted)" }}>// AETHER v6.5</span>
+          <span style={{ color: "var(--ara-text-muted)" }}>{"// AETHER v6.5"}</span>
         </div>
 
         <div

@@ -31,7 +31,7 @@ import {
 import { useAraStore } from "@/store/useAraStore";
 import { AGENT_REGISTRY } from "@/lib/agents/registry";
 import { chunkDocument } from "@/lib/agents/mnemos";
-import { renderVintaProceduralImage } from "@/lib/agents/vinta-image";
+import { renderVintaProceduralImage, type VintaStyle } from "@/lib/agents/vinta-image";
 import { prepareMultiAgentContext } from "@/lib/agents/orchestrator";
 import { parseThinkStream } from "@/lib/agents/prompt-builder";
 import {
@@ -277,7 +277,7 @@ export const ChatConsole: React.FC = () => {
       const imgItem = {
         id: `img-${Date.now()}`,
         prompt: imgPrompt,
-        style: (isLight ? "sugimori-watercolor" : "aether-cyber") as const,
+        style: (isLight ? "sugimori-watercolor" : "aether-cyber") as VintaStyle,
         dataUrl: rendered.dataUrl,
         engine: "vinta-procedural-neural-canvas",
         seed: rendered.seed,
